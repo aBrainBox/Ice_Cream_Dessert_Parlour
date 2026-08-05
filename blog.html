@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Desse Parlour - Sweet News &amp; Dessert Blog</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- Tailwind CSS 3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              light: '#fff5f6',
+              dark: '#1f1114',
+              primary: '#ff6b8b',
+              primaryHover: '#e04e6e',
+              secondary: '#ffb830',
+              secondaryHover: '#e09c1b',
+              accent: '#ff8e9e',
+              navy: '#3d1c22',
+            },
+            slate: {
+              50: '#faf6f6',
+              100: '#f5ebeb',
+              200: '#ebd1d4',
+              300: '#dfb3b8',
+              400: '#cd949b',
+              500: '#b9757d',
+              600: '#9d535b',
+              700: '#7b3840',
+              800: '#5c242c',
+              850: '#45171d',
+              900: '#2d1418',
+              950: '#1f1114',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md shadow-rose-550/20 animate-bounce">
+            <i data-lucide="ice-cream" class="w-6 h-6"></i>
+          </div>
+          <span class="font-outfit text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            I<span class="text-brand-primary"> Desse Parlour</span>
+          </span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-1 rtl:space-x-reverse">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-rose-400 transition-colors">Home</a>
+          <a href="about.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-rose-400 transition-colors">About Us</a>
+          <a href="services.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-rose-400 transition-colors">Menu &amp; Specials</a>
+          <a href="gallery.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-rose-400 transition-colors">Parlour Gallery</a>
+          <a href="blog.html" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors text-brand-primary dark:text-rose-455">Dessert Blog</a>
+          <a href="contact.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-rose-400 transition-colors">Order &amp; Contact</a>
+        </div>
+
+        <!-- Desktop Utility Buttons -->
+        <div class="hidden lg:flex items-center space-x-4 rtl:space-x-reverse">
+          
+          <!-- RTL Toggle -->
+          <button class="rtl-toggle w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center" aria-label="Toggle Direction">
+            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+          </button>
+          
+          <!-- Theme Toggle -->
+          <button class="theme-toggle w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center" aria-label="Toggle Theme">
+            <i data-lucide="sun" class="sun-icon w-5 h-5 hidden"></i>
+            <i data-lucide="moon" class="moon-icon w-5 h-5"></i>
+          </button>
+
+          <a href="signup.html" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white text-sm font-semibold hover:shadow-lg hover:shadow-rose-500/25 transition-all transform hover:-translate-y-0.5">Join Club</a>
+        </div>
+
+        <!-- Mobile Navigation Menu Toggle Button -->
+        <div class="flex items-center space-x-3 lg:hidden rtl:space-x-reverse">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-650 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Open Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide Down Menu -->
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 right-0 glass-nav shadow-lg flex-col px-4 pt-4 pb-6 space-y-3 transition-all duration-300 transform opacity-0 -translate-y-4">
+      <a href="index.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-650 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Home</a>
+      <a href="about.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">About Us</a>
+      <a href="services.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Menu &amp; Specials</a>
+      <a href="gallery.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Parlour Gallery</a>
+      <a href="blog.html" class="px-3 py-2 rounded-lg text-base font-semibold text-brand-primary bg-rose-50/50 dark:bg-rose-950/20">Dessert Blog</a>
+      <a href="contact.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-650 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Order &amp; Contact</a>
+      <div class="h-[1px] bg-slate-200 dark:bg-slate-800 my-2"></div>
+      <div class="flex items-center justify-between space-x-3 rtl:space-x-reverse pt-1 pb-2">
+        <!-- Mobile RTL Toggle -->
+        <button class="rtl-toggle flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-650 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center bg-white dark:bg-slate-900" aria-label="Toggle Direction">
+          <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+        </button>
+        <!-- Mobile Theme Toggle -->
+        <button class="theme-toggle flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-655 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center space-x-2 bg-white dark:bg-slate-900" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon w-4 h-4 hidden"></i>
+          <i data-lucide="moon" class="moon-icon w-4 h-4"></i>
+          <span class="text-xs font-bold tracking-wider dark:hidden">Dark Mode</span>
+          <span class="text-xs font-bold tracking-wider hidden dark:inline">Light Mode</span>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2.5">
+        <a href="signup.html" class="text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white text-sm font-semibold shadow-md shadow-rose-500/20">Join Club</a>
+      </div>
+      <button id="mobile-menu-close" class="absolute top-2 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-grow pt-20">
+    
+    <!-- 1. Hero Section -->
+    <section class="relative py-20 md:py-28 overflow-hidden text-white bg-slate-950">
+      <!-- Full Cover Background Image -->
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=1600" 
+           alt="Fresh sweet dessert creation" 
+           class="absolute inset-0 w-full h-full object-cover opacity-60">
+      <!-- Gradient/Overlay to ensure readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/55 to-slate-900/25 z-0"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 relative z-10 animate-fade-in-up">
+        <span class="text-rose-300 font-semibold uppercase tracking-wider text-xs sm:text-sm">Sweet News</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-outfit text-white leading-tight">
+          Sweet News: Our Dessert &amp; Gelato Blog
+        </h1>
+        <p class="text-slate-200 max-w-xl mx-auto text-xs sm:text-sm md:text-base font-normal leading-relaxed">
+          Explore waffle baking tips, history of gelato scoops, and chef updates from our kitchen.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Featured Articles Grid -->
+    <section class="py-16 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+          <span class="text-brand-primary font-semibold uppercase tracking-wider text-sm">Dessert Insights</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-outfit text-slate-900 dark:text-white">
+            Latest Articles &amp; Sweet News
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-normal leading-relaxed max-w-xl mx-auto">
+            Read our kitchen stories and recipes written by our chefs to help you create sweet happiness in your everyday life.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Post 1 -->
+          <article class="flex flex-col bg-slate-50 dark:bg-slate-950 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-slate-100 dark:border-slate-900 group">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&q=80&w=600" 
+                   alt="Gourmet slow-churned gelato tubs" 
+                   class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300">
+            </div>
+            <div class="p-6 flex flex-col flex-grow text-left ltr:text-left rtl:text-right font-normal">
+              <div class="flex items-center space-x-2.5 rtl:space-x-reverse text-xs font-semibold text-brand-primary mb-3">
+                <span>GELATO MAKING</span>
+                <span>•</span>
+                <span>5 Min Read</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-brand-primary transition-colors">
+                The Science of Gelato: Churning the Perfect Texture
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed flex-grow mb-6">
+                Discover why keeping butterfat content low and slow-churning produces our signature rich creaminess and smooth gelato texture.
+              </p>
+              <a href="#" class="inline-flex items-center text-xs font-bold text-brand-primary uppercase tracking-wider group-hover:text-brand-primaryHover">
+                <span>Read Article</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition-transform rtl:rotate-180 rtl:mr-1 rtl:ml-0"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="flex flex-col bg-slate-50 dark:bg-slate-950 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-slate-100 dark:border-slate-900 group">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=600" 
+                   alt="Warm Belgian waffle baking" 
+                   class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300">
+            </div>
+            <div class="p-6 flex flex-col flex-grow text-left ltr:text-left rtl:text-right font-normal">
+              <div class="flex items-center space-x-2.5 rtl:space-x-reverse text-xs font-semibold text-brand-secondary mb-3">
+                <span>RECIPES</span>
+                <span>•</span>
+                <span>7 Min Read</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-brand-primary transition-colors">
+                Crafting the Ultimate Warm Waffle at Home
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed flex-grow mb-6">
+                Chef Marcus shares his top secrets for baking crisp Belgian waffles that remain light, warm, and fluffy on the inside.
+              </p>
+              <a href="#" class="inline-flex items-center text-xs font-bold text-brand-primary uppercase tracking-wider group-hover:text-brand-primaryHover">
+                <span>Read Article</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition-transform rtl:rotate-180 rtl:mr-1 rtl:ml-0"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="last-card-md flex flex-col bg-slate-50 dark:bg-slate-950 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-slate-100 dark:border-slate-900 group">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&q=80&w=600" 
+                   alt="Ice cream history display" 
+                   class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300">
+            </div>
+            <div class="p-6 flex flex-col flex-grow text-left ltr:text-left rtl:text-right font-normal">
+              <div class="flex items-center space-x-2.5 rtl:space-x-reverse text-xs font-semibold text-rose-400 mb-3">
+                <span>DESSERT HISTORY</span>
+                <span>•</span>
+                <span>6 Min Read</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-brand-primary transition-colors">
+                The History of Gelato: From Florence to the World
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed flex-grow mb-6">
+                Travel back to the 16th century to discover the Italian royal origins of gelato and how it evolved into the dessert we adore today.
+              </p>
+              <a href="#" class="inline-flex items-center text-xs font-bold text-brand-primary uppercase tracking-wider group-hover:text-brand-primaryHover">
+                <span>Read Article</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transition-transform rtl:rotate-180 rtl:mr-1 rtl:ml-0"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Indoor Air Quality Tips Section (Repurposed to Tasting Tips) -->
+    <section class="py-16 bg-slate-50 dark:bg-slate-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Text -->
+          <div class="lg:col-span-7 space-y-6 text-left ltr:text-left rtl:text-right">
+            <span class="text-brand-secondary font-semibold uppercase tracking-wider text-sm">Tasting Routines</span>
+            <h2 class="text-2xl sm:text-3xl font-bold font-outfit text-slate-900 dark:text-white">Quick Parlour Tips for Sweet Tooth Lovers</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
+              Unlock the maximum flavor of your cold scoops and warm waffles with these simple tasting tips.
+            </p>
+            
+            <ul class="space-y-3.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+              <li class="flex items-start space-x-3.5 rtl:space-x-reverse">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-950 text-brand-primary flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
+                <span>Let Gelato Breathe: Wait 2-3 minutes before taking your first scoop to let it reach the perfect, creamy softness.</span>
+              </li>
+              <li class="flex items-start space-x-3.5 rtl:space-x-reverse">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-950 text-brand-primary flex items-center justify-center text-xs font-bold flex-shrink-0">2</span>
+                <span>Perfect Flavor Pairings: Pair acidic fruit sorbets (like Raspberry) with sweet, buttery dairy scoops to balance notes.</span>
+              </li>
+              <li class="flex items-start space-x-3.5 rtl:space-x-reverse">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-950 text-brand-primary flex items-center justify-center text-xs font-bold flex-shrink-0">3</span>
+                <span>Takeaway Waffle Storage: If taking waffles home, pop them in a warm toaster for 30 seconds to restore waffle crispness.</span>
+              </li>
+              <li class="flex items-start space-x-3.5 rtl:space-x-reverse">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-950 text-brand-primary flex items-center justify-center text-xs font-bold flex-shrink-0">4</span>
+                <span>Sample First: Never hesitate to ask our scoopers to sample new seasonal recipes before choosing your order!</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Image/Stat -->
+          <div class="lg:col-span-5 relative">
+            <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand-secondary to-brand-primary opacity-10 blur-xl dark:opacity-20"></div>
+            <div class="relative glass-card p-8 rounded-3xl shadow-xl text-center space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-950/30 text-brand-secondary flex items-center justify-center mx-auto shadow-sm">
+                <i data-lucide="cookie" class="w-8 h-8 text-brand-primary"></i>
+              </div>
+              <p class="text-4xl font-extrabold text-slate-900 dark:text-white font-outfit">98%</p>
+              <h3 class="font-bold text-slate-900 dark:text-white text-base">Happy Guests &amp; Sweet Ratings</h3>
+              <p class="text-xs text-slate-400 font-normal leading-relaxed">
+                Of visitors report being completely wowed by our signature waffle crispness and premium natural flavors.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. HVAC Maintenance Insights Section (Repurposed to Gelato Craftsmanship Details) -->
+    <section class="py-16 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-brand-primary font-semibold uppercase tracking-wider text-sm font-outfit">Churning Mechanics</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Why Authentic Gelato is Different</h2>
+          <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-normal">
+            Understand the physics and culinary reasons behind our rich, dense, slow-churned gelato cups.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          
+          <div class="space-y-4 text-left ltr:text-left rtl:text-right">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg">Why Temperature Profiles Matter</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed">
+              Standard ice cream is served at colder temperatures which numbs taste buds, while our authentic Italian gelato is kept at a warmer temp, allowing real fruit and cocoa flavor notes to shine instantly.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed">
+              This warmer serving state requires a custom milk-to-cream ratio, which keeps butterfat lower than standard commercial ice creams, giving you a cleaner finish.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-left ltr:text-left rtl:text-right">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg">The Low Air Churning Advantage</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed">
+              Commercial ice creams are whipped with up to 50% air, while gelato is slowly churned to hold minimal air. This produces its signature rich density and smooth mouthfeel.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed">
+              By churning slowly, we let the natural ingredients form a dense elastic structure, meaning every spoonful is packed with rich natural flavors.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FAQ SECTION ============ -->
+  <section class="py-16 bg-slate-50 dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-12 space-y-3">
+        <span class="text-brand-secondary font-semibold uppercase tracking-wider text-sm">Have Questions?</span>
+        <h2 class="text-2xl sm:text-3xl font-bold font-outfit text-slate-900 dark:text-white">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
+          Answers to common questions guests ask before placing orders.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+
+        <!-- FAQ 1 -->
+        <details class="faq-item group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 cursor-pointer focus:outline-none transition-all duration-200">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg pr-4 leading-snug">
+              Do you offer vegan or dairy-free options?
+            </h3>
+            <div class="faq-chevron p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-lg flex-shrink-0">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </summary>
+          <div class="px-6 pb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4">
+            Yes! We offer a rotation of dairy-free fruit sorbets (like Mango and Raspberry) and vegan chocolate gelato options made with organic coconut milk bases.
+          </div>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="faq-item group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 cursor-pointer focus:outline-none transition-all duration-200">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg pr-4 leading-snug">
+              Can I order custom waffle sizes for pickup?
+            </h3>
+            <div class="faq-chevron p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-lg flex-shrink-0">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </summary>
+          <div class="px-6 pb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4">
+            Absolutely. You can order warm waffle boxes, fresh waffle bowls, and custom gelato tubs for pickup directly via our contact form.
+          </div>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="faq-item group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 cursor-pointer focus:outline-none transition-all duration-200">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg pr-4 leading-snug">
+              Are your ingredients completely nut-free?
+            </h3>
+            <div class="faq-chevron p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-lg flex-shrink-0">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </summary>
+          <div class="px-6 pb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4">
+            While we offer nut-free gelato bases, our kitchen handles nuts (roasted almonds, walnuts, hazelnuts) for toppings. We clean all scoopers and run separate tubs to minimize cross-contact.
+          </div>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="faq-item group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 cursor-pointer focus:outline-none transition-all duration-200">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg pr-4 leading-snug">
+              Do you cater for school events and birthdays?
+            </h3>
+            <div class="faq-chevron p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-555 rounded-lg flex-shrink-0">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </summary>
+          <div class="px-6 pb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4">
+            Yes. Our mobile ice cream catering carts are fully insulated, carry 5 custom flavor tubs, and come with a dedicated scoop server to make event hosting easy.
+          </div>
+        </details>
+
+        <!-- FAQ 5 -->
+        <details class="faq-item group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 cursor-pointer focus:outline-none transition-all duration-200">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg pr-4 leading-snug">
+              How long does your gelato keep in home freezers?
+            </h3>
+            <div class="faq-chevron p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-lg flex-shrink-0">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </summary>
+          <div class="px-6 pb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4">
+            Since we do not use artificial food stabilizers, we recommend consuming our gelato within 3-4 days of purchase. Keep it tightly sealed in the coldest section of your freezer.
+          </div>
+        </details>
+
+      </div>
+
+      <!-- CTA below FAQ -->
+      <div class="mt-12 text-center">
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 font-normal">Still have questions? We'd love to hear from you.</p>
+        <a href="contact.html" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white font-semibold shadow-lg shadow-rose-500/20 transition-all transform hover:-translate-y-0.5">
+          <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>
+          Book Party Catering
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="glass-footer py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        
+        <!-- Brand Info -->
+        <div class="md:col-span-1 lg:col-span-4 space-y-4 text-left rtl:text-right">
+          <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md shadow-rose-550/20">
+              <i data-lucide="ice-cream" class="w-5 h-5"></i>
+            </div>
+            <span class="font-outfit text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              I<span class="text-brand-primary"> Desse Parlour</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+            Gourmet slow-churned ice cream, warm waffle creations, signature loaded sundaes, and birthday party bulk catering. Serving sweet happiness daily.
+          </p>
+          
+          <!-- Social Icons -->
+          <div class="flex items-center space-x-3 rtl:space-x-reverse pt-2">
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="Facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="X (formerly Twitter)">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="LinkedIn">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="Instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Menu Links -->
+        <div class="md:col-span-1 lg:col-span-2 space-y-4 text-left rtl:text-right">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider">Menu</h4>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Gourmet Gelato</a></li>
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Waffles &amp; Sundaes</a></li>
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Seasonal Specials</a></li>
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Bulk Party Orders</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Links -->
+        <div class="md:col-span-1 lg:col-span-2 space-y-4 text-left rtl:text-right">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider">Company</h4>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="about.html" class="hover:text-brand-primary transition-colors">Our Story</a></li>
+            <li><a href="gallery.html" class="hover:text-brand-primary transition-colors">Parlour Gallery</a></li>
+            <li><a href="blog.html" class="hover:text-brand-primary transition-colors">Dessert Blog</a></li>
+            <li><a href="contact.html" class="hover:text-brand-primary transition-colors">Order &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacts and Hours -->
+        <div class="md:col-span-1 lg:col-span-4 space-y-4 text-left rtl:text-right">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider font-outfit">Contact &amp; Hours</h4>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li class="flex items-center space-x-2.5 rtl:space-x-reverse">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-primary flex-shrink-0"></i>
+              <span>+1 (800) 555-DESSE</span>
+            </li>
+            <li class="flex items-center space-x-2.5 rtl:space-x-reverse">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-primary flex-shrink-0"></i>
+              <span class="break-all">hello@idesseparlour.com</span>
+            </li>
+            <li class="flex items-center space-x-2.5 rtl:space-x-reverse">
+              <i data-lucide="clock" class="w-4 h-4 text-brand-secondary flex-shrink-0"></i>
+              <span>Mon - Sun: 11:00 AM - 11:00 PM</span>
+            </li>
+          </ul>
+          
+        </div>
+
+      </div>
+
+      <!-- Copyright row -->
+      <div class="footer-copyright pt-8 border-t flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm font-medium">
+        <p>&copy; 2026 I Desse Parlour. All rights reserved.</p>
+        <div class="flex items-center space-x-4 rtl:space-x-reverse mt-4 sm:mt-0">
+          <a href="#" class="hover:text-slate-900 dark:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b8b" />
+      <stop offset="100%" stop-color="#ffb830" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#logoGrad)" />
+  <g fill="#ffffff">
+    <!-- Waffle Cone -->
+    <path d="M256,420 L176,250 L336,250 Z" opacity="0.85" />
+    <!-- Ice Cream Scoop -->
+    <path d="M166,250 C146,250 146,210 176,210 C176,210 186,140 256,140 C326,140 336,210 336,210 C366,210 366,250 346,250 Z" />
+    <!-- Cherry on top -->
+    <circle cx="256" cy="115" r="22" fill="#ff3366" />
+    <path d="M256,93 Q280,63 310,68" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" />
+  </g>
+</svg>
