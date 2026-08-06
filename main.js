@@ -202,14 +202,11 @@ function initBackToTop() {
   btn.id = 'back-to-top';
   btn.className = 'fixed bottom-6 right-6 rtl:right-auto rtl:left-6 w-12 h-12 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white flex items-center justify-center shadow-lg shadow-sky-500/20 hover:shadow-sky-500/35 transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-none z-50';
   btn.setAttribute('aria-label', 'Back to Top');
-  btn.innerHTML = '<i data-lucide="chevron-up" class="w-6 h-6"></i>';
-  
+  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m18 15-6-6-6 6"/></svg>';
   document.body.appendChild(btn);
-  
-  // Re-run lucide on the newly injected icon
-  if (typeof lucide !== 'undefined') {
-    lucide.createIcons();
-  }
+
+
+
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 300) {
