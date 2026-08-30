@@ -216,8 +216,38 @@ html[dir="rtl"] .rtl-flip {
 
 /* Webkit date picker indicator color fix in dark mode */
 .dark input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
+  filter: none; /* Prevent double-inversion when color-scheme: dark is active */
+  opacity: 0.9;
   cursor: pointer;
+}
+
+/* Custom Input Accent Color (Website Theme Color) */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #ff6b8b !important;
+}
+
+/* Custom Select Dropdown Styling */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b8b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2em;
+  padding-right: 2.75rem !important;
+}
+
+.dark select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8e9e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* RTL support for custom select arrows */
+html[dir="rtl"] select {
+  background-position: left 1rem center;
+  padding-left: 2.75rem !important;
+  padding-right: 1rem !important;
 }
 
 /* --- Hamburger Menu Custom Style and Centering --- */
